@@ -9,12 +9,12 @@ _You can click on the stars to see my solutions._
 
 | Day     | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |:-------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:--:|:--:|:--:|
-| 2026    | [★★](2026/01-dusty-shed/dust.jl) (`julia`) |  |  |  |  |  |  |  |  |  |  |  |
+| 2026    | [★★](2026/01-dusty-shed/dust.jl) (`julia`) | [★★](2026/02-fulminating-farmland/farmland.jl) (`julia`) |  |  |  |  |  |  |  |  |  |  |
 | 2025 🌟 | [★★](2025/01-secret-entrance/secret-entrance.tex) (`TeX`) | [★★](2025/02-gift-shop/gift-shop.py) (`python`) | [★★](2025/03-lobby/lobby.jl) (`julia` [and 🏌️](2025/03-lobby/golf.jl)) | [★★](2025/04-printing-department/printing-department.jl) (`julia`) | [★★](2025/05-cafetaria/cafetaria.jl) (`julia`) | [★★](2025/06-trash-compactor/06.py) (`python`) | [★★](2025/07-laboratories/07-lab.cpp) (`C++`) | [★★](2025/08-playground/playground.jl) (`julia`) | [★★](2025/09-movie-theatre/cinema.sh) (`bash` ⏳) | [★★](2025/10-factory/factory.jl) (`julia`) | [★★](2025/11-reactor/reactor.jl) (`julia`) | [★](2025/12-christmass-tree-farm/ctf.jl)★ (`julia`) |
 
 
 
-# Before 2025
+## Before 2025
 
 | Day | 2024                                                    | 2023                                                                                                                    | 2022 | 2021                                                 | 2020 | 2019 | 2018                                                       | 2017                                        | 2016 | 2015 🌟                                                                |
 |:---:|:-------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------------------:|:----:|:----------------------------------------------------:|:----:|:----:|:----------------------------------------------------------:|:-------------------------------------------:|:----:|:----------------------------------------------------------------------:|
@@ -42,5 +42,5 @@ _You can click on the stars to see my solutions._
 | 22  |                                                         |                                                                                                                         |      |                                                      |      |      |                                                            |                                             |      | [★★](2015/22-wizard-20xx/wizard.jl) (`julia`)                          |
 | 23  |                                                         |                                                                                                                         |      |                                                      |      |      |                                                            |                                             |      | [★★](2015/23-opening-the-turning-lock/register.jl) (`julia`)           |
 | 24  |                                                         | [★★](2023/24-nerver-tell-me-the-odds/24-never-tell-me-the-odds.jl) (`julia`)                                            |      |                                                      |      |      |                                                            |                                             |      | [★★](2015/24-balance/balance.jl) (`julia`)                             |
-| 25  |                                                         | [★](2023/25-snowverload/25-snowverload.jl) (`julia` and 🪄)                                                             |      |                                                      |      |      |                                                            |                                             |      | [★★](2015/25-let-it-snow/25-let-it-snow.py) (`python`)                  |
+| 25  |                                                         | [★](2023/25-snowverload/25-snowverload.jl) (`julia` and 🪄)                                                             |      |                                                      |      |      |                                                            |                                             |      | [★★](2015/25-let-it-snow/25-let-it-snow.py) (`python`)                 |
 
