@@ -1,0 +1,275 @@
+%LTeX: enabled=false
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{ifthen}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{math}
+\usepackage[left=1.5cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+
+\title{%
+    Foggy Forest\\
+    \large
+    \url{https://adventofcode.com/2026/day/3}
+}
+\author{}
+
+
+% Open the file for reading
+\newread\myfile
+% \def\size{5}
+% \openin\myfile=example.txt
+% \openin\myfile=full.txt
+% \def\size{7}
+% \openin\myfile=ex2.txt
+
+\def\size{141}
+\openin\myfile=input.txt
+
+
+\def\setpos#1#2#3{\expandafter\xdef\csname FOREST-#1-#2-\endcsname{#3}}
+\def\getpos#1#2{\csname FOREST-#1-#2-\endcsname}
+
+\newcommand*\ifnotbothnull[2]{%
+  \ifnum #1=0\relax
+    \ifnum #2=0\relax
+      \iffalse
+    \else
+      \iftrue
+    \fi
+  \else
+    \iftrue
+  \fi
+}
+
+
+\makeatletter
+
+% Fill the current line of the main array, from the input string
+\def\treatLine#1{%
+  \expandafter\@treatLine#1\relax
+}
+\def\@treatLine#1{%
+    \advance\idj by1
+    \ifx\relax#1%
+        % End of the string
+    \else
+        \ifx #1.%
+            % Off
+            % \the\idi\ \the\idj\ has no tree
+            \setpos{\the\idi}{\the\idj}{0}
+            \else
+            % On
+            % \the\idi\ \the\idj\ has tree
+            \setpos{\the\idi}{\the\idj}{1}
+        \fi
+        \expandafter\@treatLine
+    \fi
+}
+
+
+\newif\ifcontinue
+\makeatother
+
+
+
+\begin{document}
+
+\maketitle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% READ FILE
+
+\newcount\idi
+\idi=0
+\newcount\idj
+\idj=0
+
+\newtoks\content
+
+\continuetrue
+\loop
+\read\myfile to \content
+
+\ifeof\myfile
+    \continuefalse
+\else
+    \advance\idi by1
+    \idj=0
+    \treatLine{\content}
+\fi
+\ifcontinue
+\repeat
+
+\closein\myfile
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newcount\nsquare
+\nsquare=0
+\newcount\ip
+\newcount\jp
+
+
+% Same version, bit without drawing squares
+% \newcount\mymin
+% \UseName{int_step_inline:nnn}{1}{\size}{%
+%     \UseName{int_step_inline:nnn}{1}{\size}{%
+%         % \def\mymin{\minvalue{#1}{##1}}
+%         \mymin=\minvalue(#1,##1)
+%         %
+%         \if\getpos{#1}{##1}1     % The is a tree in (i, j)
+%         %
+%             \UseName{int_step_inline:nnn}{1}{\size}{%   We test even if the square sick out the forest
+%                 % i = #1
+%                 % j = ##1
+%                 % size of square = ####1
+%                 % (#1,##1) ####1
+%                 \ip=#1
+%                 \advance\ip by ####1
+%                 \jp=##1
+%                 \advance\jp by ####1
+%                 % Testing square (#1, ##1) -- (#1, \the\jp) -- (\the\ip, \the\jp) -- (\the\ip, ##1)
+%                 % [z \getpos{#1}{##1}, a \getpos{#1}{\the\jp}, b \getpos{\the\ip}{##1}\ , c \getpos{\the\ip}{\the\jp}]
+%                 \if\getpos{#1}{\the\jp}1
+%                     \if\getpos{\the\ip}{##1}1
+%                         \if\getpos{\the\ip}{\the\jp}1
+%                             % \textbf{Found square !}
+%                             \advance\nsquare by 1
+%                         \fi
+%                     \fi
+%                 \fi
+%             }
+%         \fi
+%     }
+% }
+
+
+\message{******************}
+\message{Begin Part I}
+\message{******************}
+
+
+\begin{center}
+\begin{tikzpicture}[scale=0.1]
+    \draw (0, 0) -- (\size+1, 0) -- (\size+1, \size+1) -- (0, \size+1) -- cycle;
+    \draw[fill=red] (1, 1) circle[radius=0.5cm];
+    \draw[fill=red] (2, 1) circle[radius=0.5cm];
+
+    \foreach \i in {1,2,...,\size}{%
+        \foreach \j in {1,2,...,\size}{%
+            \if\getpos{\i}{\j}1
+                \draw[fill=green!40!black] (\i, \j) circle[radius=0.5cm];
+                \foreach \k in {1,2,...,\size}{%
+                    \ip=\i
+                    \advance\ip by \k
+                    \jp=\j
+                    \advance\jp by \k
+                    \if\getpos{\i}{\the\jp}1
+                        \if\getpos{\the\ip}{\j}1
+                            \if\getpos{\the\ip}{\the\jp}1
+                                % \textbf{Found square !}
+                                \global\advance\nsquare by 1
+                                \draw[color=red] (\i, \j) -- (\i, \the\jp) -- (\the\ip, \the\jp) -- (\the\ip, \j) -- cycle;
+                            \fi
+                        \fi
+                    \fi
+
+                }
+            \else
+                % \draw (\i, \j) node {(\i, \j)};
+            \fi
+        }
+    }
+\end{tikzpicture}
+\end{center}
+
+Part I : \the\nsquare
+
+\message{******************}
+\message{End part I}
+\message{******************}
+
+
+
+\nsquare=0
+
+\newcount\ib
+\newcount\jb
+\newcount\ic
+\newcount\jc
+\newcount\id
+\newcount\jd
+
+
+
+\message{******************}
+\message{Begin Part II}
+\message{******************}
+
+
+\foreach \i in {1,2,...,\size}{%
+    \foreach \j in {1,2,...,\size}{%
+        \if\getpos{\i}{\j}1
+            \message{(\i, \j)}
+            \foreach \ki in {0,1,...,\size}{%
+                \foreach \kj in {0,1,...,\size}{%
+                    \ifnum\numexpr\ki+\kj\relax=0
+                    \else
+                        \ib=\i
+                        \advance\ib by \ki
+                        \jb=\j
+                        \advance\jb by \kj
+                        % jb is now \the\jb (\j + \kj)
+                        %
+                        \ic=\ib
+                        \advance\ic by \kj
+                        \jc=\jb
+                        \advance\jc by -\ki
+                        %
+                        \id=\i
+                        \advance\id by \kj
+                        \jd=\j
+                        \advance\jd by -\ki
+                        % [\ki, \kj] (\i, \j) -- (\the\ib, \the\jb) -- (\the\ic, \the\jc) -- (\the\id, \the\jd) :
+                        \if\getpos{\the\ib}{\the\jb}1
+                            \if\getpos{\the\ic}{\the\jc}1
+                                \if\getpos{\the\id}{\the\jd}1
+                                    % \textbf{Found square !}
+                                    \ifnum\numexpr\ki\relax=0
+                                        \global\advance\nsquare by 1
+                                    \else
+                                        \ifnum\numexpr\kj\relax=0
+                                            \global\advance\nsquare by 1
+                                        \else
+                                            \global\advance\nsquare by 2
+                                        \fi
+                                    \fi
+                                \fi
+                            \fi
+                        \fi
+                    \fi
+
+                }
+
+            }
+
+        \else
+            % \draw (\i, \j) node {(\i, \j)};
+        \fi
+    }
+
+}
+
+Part II : \the\numexpr\nsquare/2\relax
+
+\message{******************}
+\message{End Part II}
+\message{******************}
+
+
+
+\end{document}
