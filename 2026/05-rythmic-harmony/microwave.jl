@@ -1,3 +1,5 @@
+using Memoize
+using DataStructures
 # [9] [*9] [/2] [1->9] [oct] [bksp]
 btn_example = ["9", "*9", "/2", "1->9", "oct", "bksp"]
 # [bksp] [0->3] [*6] [7] [oct] [*8] [1] [1->9] [/2]
@@ -53,11 +55,11 @@ function push_btn(val::String, b::String)
 end
 
 
-function get_possibilities(val::String, npush::Int, buttons::Array{String})
+@memoize function get_possibilities(val::String, npush::Int, buttons::Array{String})
     if npush == 0
-        return Set{String}([val])
+        return Set{Int}(parse(Int, val))
     else
-        res = Set{String}()
+        res = Set{Int}()
         for b in buttons
             new_val = push_btn(val, b)
             union!(res, get_possibilities(new_val, npush-1, buttons))
@@ -66,7 +68,28 @@ function get_possibilities(val::String, npush::Int, buttons::Array{String})
     end
 end
 
-s = get_possibilities("0", 3, btn_example)
-println(s)
-println(length(s))
+function all_possibilities(init::String, buttons::Array{String})
+    res = Set{Int}(parse(Int, init))
+    q = Queue{String}()
+    push!(q, init)
+    while !isempty(q)
+        top = popfirst!(q)
+        for b in buttons
+            new_val = push_btn(top, b)
+            if length(new_val) <= 4
+                new_val_int = parse(Int, new_val)
+                if new_val_int ∉ res
+                    push!(res, new_val_int)
+                    push!(q, new_val)
+                end
+            end
+        end
+    end
+    return res
+
+end
+
+s = get_possibilities("0", 3, btn_input)
 println("I : ", sum(s))
+s = all_possibilities("0", btn_input)
+println("II: ", sum(s))
