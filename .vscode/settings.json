@@ -1,5 +1,4 @@
 {
-    "julia.environmentPath": "/home/saigre/Documents/code/advent-of-code",
     "ltex.latex.commands": {
         "\\copyback{}": "ignore",
         "\\lightstep{}": "ignore",
