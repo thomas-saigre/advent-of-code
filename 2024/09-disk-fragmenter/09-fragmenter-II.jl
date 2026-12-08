@@ -12,7 +12,7 @@ nb_entry = length(line)
 
 function fill_memory(line)
 
-    memory_size = 9 * nb_entry
+    memory_size = 9*nb_entry
 
     memory = fill(-1, memory_size)
     # println(memory)
@@ -77,5 +77,7 @@ memory, pointer, spaces_dict = fill_memory(line)
 # println(memory)
 # println(spaces_dict)
 
-fragment_memory(memory, pointer, spaces_dict)
+# fragment_memory(memory, pointer, spaces_dict)
 println(memory)
+println(pointer)
+println(spaces_dict)
