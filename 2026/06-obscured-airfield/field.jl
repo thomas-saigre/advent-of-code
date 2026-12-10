@@ -1,7 +1,5 @@
 using Graphs
-
-filename = "example.txt"
-# filename = "input.txt"
+using DataStructures
 
 function parse_input(filename::String)
     f = open(filename)
@@ -79,17 +77,100 @@ function test_graph(g, n_e)
     println(length.(path))
 end
 
-function graph_to_table(g, n_e)
+function graph_to_coord(g, n_e)
     size = Int(sqrt(n_e))
-    println(size)
-    table = zeros(Int, size, size)
-    println(table)
+    coord = Dict{Int, Complex}()
+    # println(size)
+    degs = degree(g)
+    first_corner = findall(==(2), degs)[begin]              # We get one corner
+    coord[first_corner] = 0 + 0im                           # Coord (0, 0)
+    first_neighbor = neighbors(g, first_corner)[begin]      # We get one of its neighbor
+    coord[first_neighbor] = 1 + 0im                         # Coord (0, 1)
+    row = [first_corner, first_neighbor]
+    while degs[row[end]] > 2                          # We continue to run over the first row until we arrive at the next corner
+        ns = neighbors(g, row[end])
+        next_neighbor = -1
+        for n in ns
+            if (degs[n] <= 3) && (n ∉ keys(coord))                # There should be exactly one in this situation
+               next_neighbor = n
+               break
+            end
+        end
+        @assert next_neighbor != -1
+        append!(row, next_neighbor)
+        coord[next_neighbor] = length(row)-1 + 0im      # Coord (k, 0)
+    end
+
+    function get_the_neighbor(v)
+        ns = neighbors(g, v)
+        for n ∈ ns
+            if n ∉ keys(coord)
+                return n
+            end
+        end
+        @assert false       # Noramlly, we should'nt arrive here
+    end
+
+    for y ∈ 1:(size - 1)
+        row = get_the_neighbor.(row)
+        for (x, v) ∈ enumerate(row)
+            coord[v] = (x-1) + y * im
+        end
+    end
+
+    return coord
 end
+
+# just to round nuerical erros (exp(im*π) = -1.0 + 1.2246467991473532e-16im)
+rotate(coords, angle) = Dict( k => round(c * exp(im*angle)) for (k, c) in coords)
+
+shift(coords, shift) = Dict( k => c + shift for (k, c) in coords)
+
+conjugate(coords) = Dict( k => conj(c) for (k, c) in coords)
+
+
+function find_target(coords, known_positions, to_look)
+    for angles in [0, π/2, π, -π/2]
+        for reflect in [true, false]
+            c = rotate(coords, angles)                  # First we apply one the symmetry on the coordinated (σ ∈ D4)
+            if reflect
+                c = conjugate(c)
+            end
+            the_shift = known_positions[1] - c[1]       # Then, we ensure that one of the three known position is correct
+            c = shift(c, the_shift)
+
+            # Finally we check the others
+            if (c[2] == known_positions[2]) && (c[3] == known_positions[3])
+                return c[to_look]
+            end
+        end
+    end
+    @assert false
+end
+
+
+# filename = "example.txt"
+# known_positions = Dict{Int, Complex}(
+#     1 => 11 + 20*im,
+#     2 => 10 + 22*im,
+#     3 => 12 + 20*im
+# )
+# target = 7
+
+filename = "input.txt"
+known_positions = Dict{Int, Complex}(
+    1 => 47 + 30*im,
+    2 => 29 + 59*im,
+    3 => 56 + 35*im
+)
+target = 2026
 
 g, n_e = parse_input(filename)
 
 I = find_center(copy(g))
-println("Part I : ", I)
+println("Part I  : ", I)
 
-# test_graph(g, n_e)
-graph_to_table(g, n_e)
+coord = graph_to_coord(g, n_e)
+
+II = find_target(coord, known_positions, target)
+println("Part II : ", Int(real(II)), ",", Int(imag(II)))
