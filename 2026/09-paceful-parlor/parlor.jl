@@ -156,13 +156,13 @@ function fullfill_grid(grid)
         for i ∈ 1:n
             for j ∈ 1:n
                 if grid[i][j] == '.'
-                    if (i ≥ 1) && grid[i-1][j] ∉ _ABOVE     # check if a connection could come from above
+                    if (i ≥ 2) && grid[i-1][j] ∉ _ABOVE     # check if a connection could come from above
                         connect_matrix[i, j].N = false
                     end
                     if (i ≤ n-1) && grid[i+1][j] ∉ _BELOW   # check if a connection could come from below
                         connect_matrix[i, j].S = false
                     end
-                    if (j ≥ 1) && grid[i][j-1] ∉ _LEFT      # check if a connection could come from the left
+                    if (j ≥ 2) && grid[i][j-1] ∉ _LEFT      # check if a connection could come from the left
                         connect_matrix[i, j].W = false
                     end
                     if (j ≤ n-1) && grid[i][j+1] ∉ _RIGHT   # check if a connection could come from the right
@@ -183,7 +183,7 @@ function fullfill_grid(grid)
     end
 end
 
-input_filename = "ex.txt"
+input_filename = "input.txt"
 
 
 f = open(input_filename, "r")
